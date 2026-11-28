@@ -28,7 +28,7 @@ const ENTRIES: Record<StepId, SeedEntry[]> = {
   protein: [
     { name: 'Chicken', tips: ['Thighs are best for sauteeing into stuff, breast gets dry very easily', 'Try not to cook from frozen if possible, throw in fridge night before or on counter earlier in the day', 'Cook on high heat undisturbed to get browning. Remove cooked chicken and cook any veggies in the browning and chicken fat before adding back in'] },
     { name: 'Ground Turkey', tips: ['Try not to cook from frozen if possible, throw in fridge night before or on counter earlier in the day', 'Cook on high heat undisturbed to get browning. Once browned, throw in veggies and cook alongside'] },
-    { name: 'Tofu', tips: ["Ideally press, cube, and then toss in 1:1:1 TBSP oil/soy sauce/cornstarch and bake at 425 until it's as browned as you want (20-45 mins)"], doesntGoWith: ['Pasta'] },
+    { name: 'Tofu', tips: ["Ideally press, cube, and then toss in 1:1:1 TBSP oil/soy sauce/cornstarch and bake at 425 until it's as browned as you want (20-45 mins)"] },
     { name: 'Ground Beef', tips: ['Try not to cook from frozen if possible, throw in fridge night before or on counter earlier in the day', 'Cook on high heat undisturbed to get browning. Once browned, throw in veggies and cook alongside'] },
     { name: 'Impossible Meat', tips: ['Try not to cook from frozen if possible, throw in fridge night before or on counter earlier in the day', 'Cook on high heat undisturbed to get browning. Once browned, throw in veggies and cook alongside'] },
     { name: 'Eggs', tips: ['Move veggies to side of pan and fry scramble the eggs on the other right before serving'], doesntGoWith: ['Frozen Pizza', 'Pasta'] },
