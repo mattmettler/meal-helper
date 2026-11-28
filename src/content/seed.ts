@@ -35,7 +35,7 @@ const ENTRIES: Record<StepId, SeedEntry[]> = {
   ],
   veggies: [
     { name: 'Onions', tips: ['Always cook down onions before adding other veggies, they take the longest and need space to release and cook off liquid'] },
-    { name: 'Carrots', tips: ['Carrots can go in anywhere from a bit after onions to raw depending on desired texture'] },
+    { name: 'Carrots', tips: ['Carrots can go in anywhere from a bit after onions to raw depending on desired texture. Vary size/shape for an additional texture lever.'] },
     { name: 'Mushrooms', tips: ['Mushrooms can go in as early as onions and also release a lot of liquid'] },
     { name: 'Garlic', tips: ['Garlic can burn if it goes in too early but if heat is gentle or there is always enough liquid to keep the heat down, it will infuse more flavor'] },
     { name: 'Bell Peppers', note: "the devil's vegetable", tips: ["Cook or don't per preferred flavor and texture"] },
