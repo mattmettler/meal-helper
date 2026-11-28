@@ -25,9 +25,9 @@ describe('seed content', () => {
     const catalog = buildCatalog(SEED, noUserData)
     const idOf = (name: string) => SEED.options.find(o => o.name === name)!.id
     const pasta = idOf('Pasta')
-    const tofu = idOf('Tofu')
+    const eggs = idOf('Eggs')
     const afterPasta = availableOptions(catalog, 'protein', { ...emptyPicks(), starch: [pasta] }).map(o => o.id)
-    expect(afterPasta).not.toContain(tofu)
+    expect(afterPasta).not.toContain(eggs)
   })
 
   it('has Carrots only as a filler veggie', () => {
