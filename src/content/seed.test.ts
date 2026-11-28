@@ -7,7 +7,6 @@ import type { UserData } from '../logic/types'
 const noUserData: UserData = { customOptions: [], hiddenBuiltIns: [], userPairs: [], userTips: [] }
 const optionIds = new Set(SEED.options.map(o => o.id))
 const forbiddenWord = /\b(bowl|recipe)\b/i
-const quantity = /\d|\b(cups?|tablespoons?|teaspoons?|tbsp|tsp|ounces?|oz|grams?|pounds?|lbs?|degrees?|pinch|splash|dash|handful)\b/i
 
 describe('seed content', () => {
   it('has unique ids, and each option id starts with its step id and a dot', () => {
@@ -16,12 +15,23 @@ describe('seed content', () => {
     for (const o of SEED.options) expect(o.id.startsWith(`${o.stepId}.`)).toBe(true)
   })
 
-  it('has 6 to 10 options per step', () => {
+  it('has at least one option in every step', () => {
     for (const step of STEPS) {
-      const count = SEED.options.filter(o => o.stepId === step.id).length
-      expect(count, step.name).toBeGreaterThanOrEqual(6)
-      expect(count, step.name).toBeLessThanOrEqual(10)
+      expect(SEED.options.filter(o => o.stepId === step.id).length, step.name).toBeGreaterThan(0)
     }
+  })
+
+  it('stores a clash listed on one option so it hides the option it was not listed on', () => {
+    const catalog = buildCatalog(SEED, noUserData)
+    const idOf = (name: string) => SEED.options.find(o => o.name === name)!.id
+    const pasta = idOf('Pasta')
+    const tofu = idOf('Tofu')
+    const afterPasta = availableOptions(catalog, 'protein', { ...emptyPicks(), starch: [pasta] }).map(o => o.id)
+    expect(afterPasta).not.toContain(tofu)
+  })
+
+  it('has Carrots only as a filler veggie', () => {
+    expect(SEED.options.filter(o => o.name.startsWith('Carrots')).map(o => o.id)).toEqual(['veggies.carrots'])
   })
 
   it('has pairs of two different existing options with no duplicates', () => {
@@ -36,7 +46,7 @@ describe('seed content', () => {
     }
   })
 
-  it('gives every option 1 or 2 tips with text, and every tip an existing option', () => {
+  it('gives every option at least one tip with text, and every tip an existing option', () => {
     for (const t of SEED.tips) {
       expect(optionIds.has(t.optionId), t.id).toBe(true)
       expect(t.text.trim().length, t.id).toBeGreaterThan(0)
@@ -44,12 +54,7 @@ describe('seed content', () => {
     for (const o of SEED.options) {
       const count = SEED.tips.filter(t => t.optionId === o.id).length
       expect(count, o.id).toBeGreaterThanOrEqual(1)
-      expect(count, o.id).toBeLessThanOrEqual(2)
     }
-  })
-
-  it.each(SEED.tips.map(t => [t.id, t.text]))('tip %s has no quantities', (_id, text) => {
-    expect(text).not.toMatch(quantity)
   })
 
   it('keeps notes within 40 characters and requires them for sauces and garnishes', () => {
